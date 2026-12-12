@@ -39,6 +39,8 @@ jobs:
 
       - name: Build app
         run: |
+          find /opt/devkitpro/portlibs -name 'opusfile.h' || true
+          export CPATH=/opt/devkitpro/portlibs/3ds/include/opus:/opt/devkitpro/portlibs/armv6k/include/opus
           cp -r /opt/devkitpro/examples/3ds/templates/application inmking
           mkdir -p inmking/data
           cp music.bin inmking/data/music.bin
